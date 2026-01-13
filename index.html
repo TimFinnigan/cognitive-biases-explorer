@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cognitive Biases</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --card-bg: #fafafa;
+            --text: #171717;
+            --text-secondary: #737373;
+            --border: #e5e5e5;
+            --accent: #171717;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 2.5rem 2rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin-bottom: 0.35rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .subtitle {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .stats {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 2rem 2rem;
+        }
+
+        .category-section {
+            margin-bottom: 3rem;
+        }
+
+        .category-title {
+            font-size: 0.75rem;
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .category-icon {
+            font-size: 0.75rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            background: var(--bg);
+        }
+
+        .card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .card-title {
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .card-description {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            padding: 2rem;
+            overflow-y: auto;
+            animation: fadeIn 0.15s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            max-width: 600px;
+            width: 100%;
+            padding: 2.5rem;
+            position: relative;
+            animation: slideUp 0.2s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 2px;
+            transition: all 0.15s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--card-bg);
+            color: var(--text);
+        }
+
+        .modal-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+            color: var(--text);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .modal-category {
+            display: inline-block;
+            background: var(--card-bg);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.6rem;
+            border-radius: 2px;
+            font-size: 0.7rem;
+            margin-bottom: 1.25rem;
+            font-weight: 400;
+            border: 1px solid var(--border);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-description {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text);
+            margin-bottom: 1.25rem;
+        }
+
+        .modal-details {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .modal-details h3 {
+            font-size: 0.8rem;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .modal-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .modal-details li {
+            padding: 0.35rem 0;
+            color: var(--text-secondary);
+            position: relative;
+            padding-left: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .modal-details li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--text-secondary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            font-size: 0.75rem;
+        }
+
+        footer a {
+            color: var(--text);
+            text-decoration: none;
+            transition: opacity 0.15s ease;
+        }
+
+        footer a:hover {
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cognitive Biases</h1>
+        <p class="subtitle">Systematic patterns in thinking</p>
+        <p class="stats" id="bias-count"></p>
+    </header>
+
+    <div class="container">
+        <section class="category-section">
+            <h2 class="category-title">
+                <i class="fas fa-lightbulb category-icon"></i>
+                Belief & Reasoning
+            </h2>
+            <div class="cards-grid" id="belief-biases"></div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title">
+                <i class="fas fa-chess category-icon"></i>
+                Decision-Making
+            </h2>
+            <div class="cards-grid" id="decision-biases"></div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title">
+                <i class="fas fa-microchip category-icon"></i>
+                Information Processing
+            </h2>
+            <div class="cards-grid" id="processing-biases"></div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title">
+                <i class="fas fa-brain category-icon"></i>
+                Memory & Recall
+            </h2>
+            <div class="cards-grid" id="memory-biases"></div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title">
+                <i class="fas fa-dice category-icon"></i>
+                Probability & Statistics
+            </h2>
+            <div class="cards-grid" id="probability-biases"></div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="category-title">
+                <i class="fas fa-users category-icon"></i>
+                Social Biases
+            </h2>
+            <div class="cards-grid" id="social-biases"></div>
+        </section>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            <i class="modal-icon" id="modal-icon"></i>
+            <h2 class="modal-title" id="modal-title"></h2>
+            <span class="modal-category" id="modal-category"></span>
+            <p class="modal-description" id="modal-description"></p>
+            <div class="modal-details" id="modal-details"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Data sourced from <a href="https://en.wikipedia.org/wiki/List_of_cognitive_biases" target="_blank">Wikipedia</a></p>
+    </footer>
+
+    <script>
+        const biases = {
+            belief: [
+                { icon: 'fas fa-question', name: 'Apophenia', short: 'Perceiving meaningful connections between unrelated things.', long: 'Apophenia is the tendency to perceive meaningful patterns or connections in random or meaningless data. This can lead to seeing causation where none exists.', examples: ['Finding shapes in clouds', 'Seeing patterns in stock market randomness', 'Conspiracy theories connecting unrelated events'], category: 'Belief' },
+                { icon: 'fas fa-backspace', name: 'Backfire Effect', short: 'Strengthening beliefs when confronted with contradictory evidence.', long: 'The backfire effect occurs when corrections to misinformation actually strengthen the misperception in some people. Challenging deeply held beliefs can paradoxically reinforce them.', examples: ['Corrections reinforcing false beliefs', 'Fact-checking backfiring', 'Challenges strengthening convictions'], category: 'Belief' },
+                { icon: 'fas fa-star', name: 'Barnum Effect', short: 'Believing vague statements are specifically about you.', long: 'The Barnum effect is the tendency to accept vague, general personality descriptions as uniquely applicable to oneself. This explains belief in astrology and fortune telling.', examples: ['Believing horoscopes are accurate', 'Accepting vague fortune-telling', 'Thinking generic feedback is personal'], category: 'Belief' },
+                { icon: 'fas fa-gavel', name: 'Belief Bias', short: 'Judging arguments by believability of conclusion.', long: 'Belief bias causes us to judge the strength of arguments based on the believability of the conclusion rather than the logic. We accept weak reasoning if we like the conclusion.', examples: ['Accepting weak arguments for preferred conclusions', 'Rejecting strong arguments for disliked conclusions', 'Logic taking backseat to belief'], category: 'Belief' },
+                { icon: 'fas fa-brain', name: 'Cognitive Dissonance', short: 'Discomfort from holding contradictory beliefs simultaneously.', long: 'Cognitive dissonance is the mental discomfort experienced when holding two or more contradictory beliefs, ideas, or values at the same time. People seek to reduce this discomfort.', examples: ['Smokers rationalizing health risks', 'Justifying unethical behavior', 'Changing beliefs to match actions'], category: 'Belief' },
+                { icon: 'fas fa-book-dead', name: 'Curse of Knowledge', short: 'Difficulty imagining not knowing what you know.', long: 'The curse of knowledge occurs when better-informed people find it difficult to think about problems from the perspective of lesser-informed people. Experts struggle to teach beginners.', examples: ['Experts unable to teach beginners', 'Assuming others understand jargon', 'Difficulty explaining familiar concepts'], category: 'Belief' },
+                { icon: 'fas fa-gem', name: 'Endowment Effect', short: 'Overvaluing things simply because you own them.', long: 'The endowment effect causes people to demand much more to give up an object than they would be willing to pay to acquire it. Ownership creates emotional attachment.', examples: ['Overpricing items you own', 'Unwilling to trade possessions fairly', 'Emotional attachment to ownership'], category: 'Belief' },
+                { icon: 'fas fa-shield-halved', name: 'G.I. Joe Fallacy', short: 'Thinking knowing about bias is enough to overcome it.', long: 'The G.I. Joe fallacy is the mistaken belief that simply knowing about a cognitive bias is sufficient to overcome it. Awareness alone does not eliminate bias.', examples: ['Thinking awareness prevents bias', 'Overestimating ability to avoid known biases', 'Believing knowledge equals immunity'], category: 'Belief' },
+                { icon: 'fas fa-users-cog', name: 'Groupthink', short: 'Desire for harmony in groups leading to poor decisions.', long: 'Groupthink occurs when a group\'s desire for harmony or conformity results in irrational or dysfunctional decision-making. Dissenting viewpoints are suppressed.', examples: ['Groups avoiding critical evaluation', 'Unanimous decisions without debate', 'Suppressing alternative viewpoints'], category: 'Belief' },
+                { icon: 'fas fa-redo', name: 'Illusory Truth Effect', short: 'Believing repeated information is true.', long: 'The illusory truth effect is the tendency to believe false information after repeated exposure. Familiarity from repetition is mistaken for truth.', examples: ['Propaganda through repetition', 'Fake news becoming believable', 'Repeated lies seeming true'], category: 'Belief' },
+                { icon: 'fas fa-trophy', name: 'Illusory Superiority', short: 'Overestimating your positive qualities relative to others.', long: 'Illusory superiority is our tendency to overestimate our positive qualities and abilities relative to others. Most people think they are above average.', examples: ['Most drivers think they\'re above average', 'Overrating your own skills', 'Believing you\'re less biased than others'], category: 'Belief' },
+                { icon: 'fas fa-balance-scale', name: 'Just-World Hypothesis', short: 'Believing the world is fundamentally fair.', long: 'The just-world hypothesis is the belief that people get what they deserve and deserve what they get. This leads to victim-blaming and rationalization of injustice.', examples: ['Blaming victims for their misfortune', 'Believing good things happen to good people', 'Thinking poverty is deserved'], category: 'Belief' },
+                { icon: 'fas fa-child', name: 'Naïve Realism', short: 'Believing you see reality objectively while others are biased.', long: 'Naïve realism is the belief that we see reality as it truly is—objectively and without bias—while others who disagree are uninformed, irrational, or biased.', examples: ['Thinking your view is objective', 'Seeing others as biased but not yourself', 'Believing facts are obvious to all rational people'], category: 'Belief' },
+                { icon: 'fas fa-shield-alt', name: 'Normalcy Bias', short: 'Underestimating possibility or impact of disaster.', long: 'Normalcy bias causes people to underestimate both the likelihood of a disaster and its potential effects. People assume things will continue as normal.', examples: ['Not evacuating despite warnings', 'Underestimating crisis severity', 'Assuming things will remain normal'], category: 'Belief' },
+                { icon: 'fas fa-calendar-check', name: 'Planning Fallacy', short: 'Underestimating time needed to complete tasks.', long: 'The planning fallacy is our tendency to underestimate the time it will take to complete a task, even when we have experience with similar tasks taking longer than planned.', examples: ['Projects taking longer than estimated', 'Underestimating commute times', 'Optimistic scheduling'], category: 'Belief' },
+                { icon: 'fas fa-percentage', name: 'Proportionality Bias', short: 'Assuming big events must have big causes.', long: 'Proportionality bias is our tendency to assume that big events have big causes. This may explain belief in conspiracy theories for major events.', examples: ['Conspiracy theories for major events', 'Rejecting simple explanations for disasters', 'Assuming complex causes for significant outcomes'], category: 'Belief' },
+                { icon: 'fas fa-times-circle', name: 'Rhyme as Reason Effect', short: 'Perceiving rhyming statements as more truthful.', long: 'The rhyme as reason effect is the tendency to perceive rhyming statements as more truthful than non-rhyming ones, even when they convey the same information.', examples: ['Marketing slogans that rhyme', 'Legal sayings like "if it doesn\'t fit, you must acquit"', 'Believing rhyming advice more readily'], category: 'Belief' },
+                { icon: 'fas fa-lock', name: 'Semmelweis Reflex', short: 'Rejecting new evidence contradicting established norms.', long: 'The Semmelweis reflex is the tendency to reject new evidence or knowledge that contradicts established norms, beliefs, or paradigms. Named after Ignaz Semmelweis whose hand-washing discoveries were rejected.', examples: ['Medical establishment rejecting hand-washing', 'Resistance to paradigm shifts', 'Dismissing revolutionary ideas'], category: 'Belief' },
+                { icon: 'fas fa-heartbeat', name: 'Survivorship Bias', short: 'Focusing on survivors while overlooking failures.', long: 'Survivorship bias is concentrating on entities that survived a process while overlooking those that did not because of their lack of visibility. We study success but ignore failure.', examples: ['Studying successful companies while ignoring failures', 'WWII plane armor analysis', 'Successful people\'s advice ignoring those who failed'], category: 'Belief' },
+                { icon: 'fas fa-adjust', name: 'System Justification', short: 'Defending and bolstering the status quo.', long: 'System justification is the tendency to defend and bolster existing social, economic, and political arrangements, sometimes even at the expense of personal and collective self-interest.', examples: ['Defending current systems despite flaws', 'Resisting systemic change', 'Rationalizing inequality'], category: 'Belief' }
+            ],
+            decision: [
+                { icon: 'fas fa-running', name: 'Action Bias', short: 'Favoring action over inaction, even when harmful.', long: 'Action bias is the tendency to favor action over inaction, even when doing nothing would produce better outcomes. We feel compelled to do something even when inaction is optimal.', examples: ['Goalkeepers diving on penalty kicks', 'Doctors over-prescribing treatments', 'Investors trading too frequently'], category: 'Decision-Making' },
+                { icon: 'fas fa-plus', name: 'Additive Bias', short: 'Solving problems through addition when subtraction is better.', long: 'Additive bias is the tendency to solve problems by adding new elements rather than removing existing ones, even when subtraction would be more effective or efficient.', examples: ['Adding features instead of improving existing ones', 'Creating new rules rather than removing old ones', 'Adding tasks instead of eliminating unnecessary work'], category: 'Decision-Making' },
+                { icon: 'fas fa-question-circle', name: 'Ambiguity Effect', short: 'Avoiding options with unknown probability.', long: 'The ambiguity effect is our tendency to avoid decisions where the probability of outcomes is unknown, preferring options with calculable risks even if potentially inferior.', examples: ['Choosing familiar investments over potentially better unknowns', 'Avoiding new technologies with uncertain outcomes', 'Preferring known risks to unknown ones'], category: 'Decision-Making' },
+                { icon: 'fas fa-anchor', name: 'Anchoring Bias', short: 'Relying too heavily on first information encountered.', long: 'Anchoring bias occurs when we give disproportionate weight to the first information we receive about a topic. This anchor then influences all subsequent judgments and decisions.', examples: ['Initial prices set expectations for negotiations', 'First impressions dominate hiring decisions', 'Opening bids in auctions determine final prices'], category: 'Decision-Making' },
+                { icon: 'fas fa-crown', name: 'Authority Bias', short: 'Overvaluing opinions of authority figures.', long: 'Authority bias is the tendency to attribute greater accuracy to the opinion of an authority figure, unrelated to its content, and be more influenced by that opinion.', examples: ['Trusting doctors even when wrong', 'Following orders without question', 'Accepting expert opinions uncritically'], category: 'Decision-Making' },
+                { icon: 'fas fa-robot', name: 'Automation Bias', short: 'Over-relying on automated systems.', long: 'Automation bias is our tendency to favor automated suggestions and depend excessively on automated systems, which can lead to errors when automation provides incorrect information.', examples: ['Following GPS into dangerous situations', 'Trusting spell-check over judgment', 'Relying on algorithms without verification'], category: 'Decision-Making' },
+                { icon: 'fas fa-list-ol', name: 'Ballot Order Effect', short: 'Candidates listed first receive more votes.', long: 'The ballot order effect is where candidates listed first on a ballot often receive a small but statistically significant increase in votes compared to those listed in lower positions.', examples: ['First candidate advantage in elections', 'Top menu items ordered more', 'First survey options chosen more often'], category: 'Decision-Making' },
+                { icon: 'fas fa-users', name: 'Cheerleader Effect', short: 'People appear more attractive in groups than alone.', long: 'The cheerleader effect is the tendency for people to appear more attractive when in a group than when seen individually. The brain averages group features.', examples: ['Group photos appearing more flattering', 'Team presentations seeming stronger', 'Crowds appearing more appealing'], category: 'Decision-Making' },
+                { icon: 'fas fa-check-square', name: 'Choice-Supportive Bias', short: 'Retroactively ascribing positive traits to choices made.', long: 'After making a decision, we tend to remember our choice as better than it was and downplay its flaws. This helps us feel satisfied with past decisions.', examples: ['Defending your car purchase', 'Romanticizing chosen vacation destinations', 'Justifying career decisions'], category: 'Decision-Making' },
+                { icon: 'fas fa-compress', name: 'Compromise Effect', short: 'Preferring middle options over extremes.', long: 'The compromise effect is the tendency to favor middle options when presented with a range of choices, perceiving them as safer or more reasonable than extreme options.', examples: ['Choosing medium size products', 'Selecting middle-priced items', 'Opting for moderate policy positions'], category: 'Decision-Making' },
+                { icon: 'fas fa-check-circle', name: 'Confirmation Bias', short: 'Seeking information confirming preexisting beliefs.', long: 'Confirmation bias is our tendency to seek out and favor information that confirms what we already believe, while ignoring or dismissing contradictory evidence.', examples: ['Reading only news that aligns with your views', 'Remembering supporting evidence while forgetting counterexamples', 'Interpreting ambiguous data as confirming your position'], category: 'Decision-Making' },
+                { icon: 'fas fa-toggle-on', name: 'Default Effect', short: 'Favoring default options when given choices.', long: 'The default effect is the tendency to favor the default option when given a choice between several options. People stick with pre-selected choices.', examples: ['Keeping software default settings', 'Maintaining default retirement plans', 'Accepting pre-selected insurance options'], category: 'Decision-Making' },
+                { icon: 'fas fa-gift', name: 'Decoy Effect', short: 'Preferences change when dominated third option added.', long: 'The decoy effect occurs when our preference between two options changes when a third, asymmetrically dominated option is introduced. The decoy makes one option look better.', examples: ['Restaurant menu pricing strategies', 'Magazine subscription pricing tiers', 'Product line strategic pricing'], category: 'Decision-Making' },
+                { icon: 'fas fa-dollar-sign', name: 'Denomination Effect', short: 'Spending more when money is in small denominations.', long: 'The denomination effect is the tendency to spend more money when it is denominated in small amounts like coins rather than large amounts like bills.', examples: ['Reluctant to break large bills', 'Spending coins more freely than bills', 'Large bills feeling more valuable'], category: 'Decision-Making' },
+                { icon: 'fas fa-chart-line', name: 'Disposition Effect', short: 'Selling winners and holding losers in investments.', long: 'The disposition effect is the tendency to sell assets that have increased in value while holding assets that have decreased in value, often leading to suboptimal investment decisions.', examples: ['Selling winning stocks too early', 'Holding losing investments too long', 'Reluctance to realize losses'], category: 'Decision-Making' },
+                { icon: 'fas fa-copy', name: 'Distinction Bias', short: 'Options appear more different when compared jointly.', long: 'Distinction bias is the tendency to view two options as more dissimilar when evaluating them simultaneously than when evaluating them separately. Joint comparison exaggerates differences.', examples: ['Products seeming very different when compared side-by-side', 'Choices appearing more distinct in direct comparison', 'Overweighting small differences'], category: 'Decision-Making' },
+                { icon: 'fas fa-turn-down', name: 'Doubling-Back Aversion', short: 'Avoiding retracing steps even when it saves time.', long: 'Doubling-back aversion is the tendency to avoid retracing steps or restarting a task, even when doing so would save time or effort, because it feels like undoing progress.', examples: ['Refusing to backtrack when lost', 'Not restarting flawed work', 'Continuing wrong direction rather than turn back'], category: 'Decision-Making' },
+                { icon: 'fas fa-skull', name: 'Dread Aversion', short: 'Dread yields double the emotional impact of savouring.', long: 'Dread aversion is the phenomenon where dreading a future negative event has double the emotional impact of savouring a future positive event, similar to loss aversion.', examples: ['Anxiety about future pain', 'Dreading difficult conversations', 'Worrying more than anticipating'], category: 'Decision-Making' },
+                { icon: 'fas fa-hammer', name: 'Effort Justification', short: 'Attributing greater value to outcomes requiring effort.', long: 'Effort justification is the tendency to attribute greater value to an outcome if we had to put effort into achieving it. Hard-won results seem more valuable.', examples: ['IKEA furniture seeming better because you built it', 'Hazing creating group loyalty', 'Difficult achievements valued more highly'], category: 'Decision-Making' },
+                { icon: 'fas fa-arrow-up', name: 'Escalation of Commitment', short: 'Continuing failed course due to prior investment.', long: 'Escalation of commitment is irrational continuation of a failing course of action, justified by cumulative prior investment, despite new evidence suggesting the decision was wrong. Also called sunk cost fallacy.', examples: ['Staying in bad relationships due to time invested', 'Continuing failing projects', 'Throwing good money after bad'], category: 'Decision-Making' },
+                { icon: 'fas fa-palette', name: 'Framing Effect', short: 'Conclusions vary based on how information is presented.', long: 'The framing effect is the tendency to draw different conclusions from the same information depending on how that information is presented or framed.', examples: ['Preferring "95% fat-free" over "5% fat"', 'Reacting to "10% failure" vs "90% success"', 'Positive vs. negative framing of policies'], category: 'Decision-Making' },
+                { icon: 'fas fa-wrench', name: 'Functional Fixedness', short: 'Using objects only in traditional ways.', long: 'Functional fixedness is a cognitive bias that limits a person to using an object only in the way it is traditionally used, preventing creative problem-solving.', examples: ['Not seeing alternative uses for tools', 'Missing creative solutions', 'Being stuck in conventional thinking'], category: 'Decision-Making' },
+                { icon: 'fas fa-clock', name: 'Hyperbolic Discounting', short: 'Preferring immediate payoffs over larger later rewards.', long: 'Hyperbolic discounting is the tendency to strongly prefer immediate payoffs relative to later payoffs. This leads to choices that are inconsistent over time and present bias.', examples: ['Choosing smaller immediate rewards', 'Present bias in decision-making', 'Difficulty saving for retirement'], category: 'Decision-Making' },
+                { icon: 'fas fa-couch', name: 'IKEA Effect', short: 'Overvaluing things you partially assembled yourself.', long: 'The IKEA effect is the tendency to place disproportionately high value on objects that you partially assembled yourself, regardless of the quality of the end product.', examples: ['Overvaluing self-assembled furniture', 'Pride in DIY projects beyond objective quality', 'Attachment to things you built'], category: 'Decision-Making' },
+                { icon: 'fas fa-hammer', name: 'Law of the Instrument', short: 'Over-relying on familiar tools and methods.', long: 'Law of the instrument is an over-reliance on a familiar tool or methods, ignoring or under-valuing alternative approaches. "If all you have is a hammer, everything looks like a nail."', examples: ['Using familiar solutions for every problem', 'Applying same method to different situations', 'Ignoring better tools you don\'t know'], category: 'Decision-Making' },
+                { icon: 'fas fa-compress-alt', name: 'Less-is-Better Effect', short: 'Preferring smaller set alone vs. larger set jointly.', long: 'The less-is-better effect is the tendency to prefer a smaller set to a larger set when judged separately, but not when judged jointly. Context affects perceived value.', examples: ['Valuing filled small set over partially filled large set', 'Preference reversing with joint vs separate evaluation', 'Context changing value judgments'], category: 'Decision-Making' },
+                { icon: 'fas fa-scale-unbalanced', name: 'Loss Aversion', short: 'Pain of losing exceeds pleasure of equivalent gain.', long: 'Loss aversion is where the perceived disutility of giving up an object is greater than the utility of acquiring it. Losses hurt about twice as much as gains feel good.', examples: ['Reluctance to sell at a loss', 'Risk aversion when facing potential losses', 'Endowment effect in ownership'], category: 'Decision-Making' },
+                { icon: 'fas fa-eye-low-vision', name: 'Mere Exposure Effect', short: 'Liking things merely due to familiarity.', long: 'The mere exposure effect is the tendency to develop a preference for things merely because they are familiar. Repeated exposure increases liking.', examples: ['Preferring familiar brands', 'Liking songs more after hearing repeatedly', 'Comfort with familiar environments'], category: 'Decision-Making' },
+                { icon: 'fas fa-money-bill', name: 'Money Illusion', short: 'Focusing on nominal rather than real value.', long: 'Money illusion is the tendency to concentrate on the nominal value (face value) of money rather than its value in terms of purchasing power. People ignore inflation.', examples: ['Thinking salary increases are real gains despite inflation', 'Focusing on dollar amounts not buying power', 'Ignoring real vs nominal values'], category: 'Decision-Making' },
+                { icon: 'fas fa-ban', name: 'Neglect of Probability', short: 'Completely disregarding probability in decisions.', long: 'Neglect of probability is the tendency to completely disregard probability when making a decision under uncertainty, focusing only on binary outcomes.', examples: ['Buying lottery tickets despite low odds', 'Extreme fear of rare events', 'Ignoring weather probability'], category: 'Decision-Making' },
+                { icon: 'fas fa-times', name: 'Non-Adaptive Choice Switching', short: 'Avoiding previously optimal choice after bad outcome.', long: 'After experiencing a bad outcome with a decision problem, the tendency to avoid the choice previously made when faced with the same problem again, even though the choice was optimal. "Once bitten, twice shy."', examples: ['Avoiding previously good choice after bad luck', 'Switching strategies after random failures', 'Hot stove effect'], category: 'Decision-Making' },
+                { icon: 'fas fa-home', name: 'Not Invented Here', short: 'Avoiding products or ideas from outside groups.', long: 'Not invented here is an aversion to contact with or use of products, research, standards, or knowledge developed outside one\'s own group.', examples: ['Rejecting external solutions', 'Preferring internal development', 'Dismissing outside innovations'], category: 'Decision-Making' },
+                { icon: 'fas fa-smile', name: 'Optimism Bias', short: 'Believing you\'re less likely to experience negatives.', long: 'Optimism bias causes us to believe we are less likely than others to experience negative events and more likely to experience positive ones. We underestimate our risks.', examples: ['Underestimating project completion times', 'Believing you won\'t get sick or have accidents', 'Overestimating investment returns'], category: 'Decision-Making' },
+                { icon: 'fas fa-ghost', name: 'Phantom Effect', short: 'Choices affected by dominant but unavailable options.', long: 'The phantom effect is when choices are affected by dominant but unavailable options. The unavailable option influences preferences between available alternatives.', examples: ['Out-of-stock items affecting choice', 'Unavailable options changing preferences', 'Phantom alternatives influencing decisions'], category: 'Decision-Making' },
+                { icon: 'fas fa-route', name: 'Plan Continuation Bias', short: 'Failing to recognize original plan no longer appropriate.', long: 'Plan continuation bias is the failure to recognize that the original plan of action is no longer appropriate for a changing situation or a situation different from what was anticipated.', examples: ['Sticking to outdated strategies', 'Following plans despite changed circumstances', 'Failure to adapt to new information'], category: 'Decision-Making' },
+                { icon: 'fas fa-shield', name: 'Prevention Bias', short: 'Overvaluing prevention spending vs. detection and response.', long: 'Prevention bias is when decision makers perceive that a dollar spent on prevention buys more security than a dollar spent on detection and response, even when investing in either is equally effective.', examples: ['Over-investing in prevention', 'Under-investing in response capabilities', 'Preferring prevention to detection'], category: 'Decision-Making' },
+                { icon: 'fas fa-clock', name: 'Present Bias', short: 'Overvaluing immediate rewards over future benefits.', long: 'Present bias is the tendency to give stronger weight to payoffs that are closer to the present time when considering trade-offs between two future moments.', examples: ['Choosing immediate gratification over savings', 'Procrastinating on important tasks', 'Difficulty maintaining diet routines'], category: 'Decision-Making' },
+                { icon: 'fas fa-rocket', name: 'Pro-Innovation Bias', short: 'Excessive optimism toward innovations.', long: 'Pro-innovation bias is the tendency to have excessive optimism towards an invention or innovation\'s usefulness throughout society, while often failing to identify its limitations and weaknesses.', examples: ['Adopting new technologies without full evaluation', 'Assuming newer is always better', 'Ignoring downsides of innovation'], category: 'Decision-Making' },
+                { icon: 'fas fa-project-diagram', name: 'Projection Bias', short: 'Overestimating how much future self shares current preferences.', long: 'Projection bias is the tendency to overestimate how much one\'s future selves will share one\'s current preferences, thoughts and values, leading to sub-optimal choices.', examples: ['Buying groceries while hungry', 'Assuming future preferences match current ones', 'Planning based on current mood'], category: 'Decision-Making' },
+                { icon: 'fas fa-dice', name: 'Pseudocertainty Effect', short: 'Risk-averse for gains, risk-seeking for losses.', long: 'The pseudocertainty effect is the tendency to make risk-averse choices if the expected outcome is positive, but risk-seeking choices if the expected outcome is negative.', examples: ['Taking risks to avoid losses', 'Playing it safe with gains', 'Different risk tolerance for gains vs losses'], category: 'Decision-Making' },
+                { icon: 'fas fa-handshake-slash', name: 'Reactive Devaluation', short: 'Devaluing proposals from adversaries.', long: 'Reactive devaluation is devaluing proposals only because they purportedly originated with an adversary. The source taints the proposal.', examples: ['Rejecting good ideas from opponents', 'Dismissing proposals based on source', 'Opponent ideas seeming worse'], category: 'Decision-Making' },
+                { icon: 'fas fa-hand-paper', name: 'Reactance', short: 'Doing opposite of what someone wants you to do.', long: 'Reactance is the urge to do the opposite of what someone wants you to do out of a need to resist a perceived attempt to constrain your freedom of choice.', examples: ['Rebellious behavior when told what to do', 'Wanting forbidden things more', 'Resistance to perceived control'], category: 'Decision-Making' },
+                { icon: 'fas fa-car-crash', name: 'Risk Compensation', short: 'Taking greater risks when safety increases.', long: 'Risk compensation, also called the Peltzman effect, is the tendency to take greater risks when perceived safety increases. Safety features may not reduce risk as expected.', examples: ['Driving faster with better brakes', 'Taking risks with safety equipment', 'Riskier behavior with protective measures'], category: 'Decision-Making' },
+                { icon: 'fas fa-search-minus', name: 'Scope Neglect', short: 'Insensitivity to size of problem when evaluating.', long: 'Scope neglect is the tendency to be insensitive to the size of a problem when evaluating it. Willingness to pay doesn\'t scale with the magnitude of the problem.', examples: ['Willing to pay same to save 2,000 or 20,000 children', 'Similar concern for problems of different scales', 'Size insensitivity in moral judgments'], category: 'Decision-Making' },
+                { icon: 'fas fa-comments', name: 'Shared Information Bias', short: 'Groups discuss shared vs. unshared information more.', long: 'Shared information bias is the tendency for group members to spend more time discussing information all members know, and less time discussing information only some members know.', examples: ['Meetings rehashing common knowledge', 'Unique insights getting less airtime', 'Shared information dominating discussion'], category: 'Decision-Making' },
+                { icon: 'fas fa-users-between-lines', name: 'Social Comparison Bias', short: 'Favoring candidates not competing with own strengths.', long: 'Social comparison bias is the tendency, when making hiring decisions, to favor potential candidates who do not compete with one\'s own particular strengths.', examples: ['Hiring people unlike yourself', 'Avoiding strong competitors', 'Preferring non-threatening candidates'], category: 'Decision-Making' },
+                { icon: 'fas fa-chart-line', name: 'Status Quo Bias', short: 'Preferring things stay relatively unchanged.', long: 'Status quo bias is the tendency to prefer things to stay relatively the same. People prefer the current state of affairs and resist change.', examples: ['Keeping suboptimal investments', 'Staying with default settings', 'Resisting organizational change'], category: 'Decision-Making' },
+                { icon: 'fas fa-coins', name: 'Sunk Cost Fallacy', short: 'Continuing endeavor due to prior investment.', long: 'The sunk cost fallacy leads us to continue investing in something simply because we\'ve already invested in it, even when it no longer makes rational sense to continue.', examples: ['Finishing a bad movie because you paid for it', 'Staying in unfulfilling relationships due to time invested', 'Continuing failing projects because of spent resources'], category: 'Decision-Making' },
+                { icon: 'fas fa-road', name: 'Well Travelled Road Effect', short: 'Underestimating duration of familiar routes.', long: 'The well travelled road effect is the tendency to underestimate the duration taken to traverse oft-travelled routes and overestimate the duration taken to traverse less familiar routes.', examples: ['Your commute seeming shorter than it is', 'Familiar routes feeling faster', 'New routes feeling longer'], category: 'Decision-Making' },
+                { icon: 'fas fa-shield', name: 'Zero-Risk Bias', short: 'Preferring elimination of small risk over reduction of large risk.', long: 'Zero-risk bias is the preference for reducing a small risk to zero over a greater reduction in a larger risk. Complete elimination is psychologically appealing.', examples: ['Focusing on rare risks while ignoring common ones', 'Demanding perfect safety in some areas', 'Over-investing in marginal safety improvements'], category: 'Decision-Making' }
+            ],
+            processing: [
+                { icon: 'fas fa-palette', name: 'Aesthetic-Usability Effect', short: 'Perceiving attractive things as more usable.', long: 'The aesthetic-usability effect is the tendency for people to perceive attractive things as more usable. Beautiful designs are assumed to work better even when they don\'t.', examples: ['Attractive products rated as easier to use', 'Good-looking interfaces seeming more functional', 'Beautiful tools assumed to work better'], category: 'Information Processing' },
+                { icon: 'fas fa-eye', name: 'Attention Bias', short: 'Perception affected by recurring thoughts.', long: 'Attention bias describes how our perception is affected by recurring thoughts, leading us to notice information that aligns with our preoccupations while missing other relevant information.', examples: ['Noticing your car model everywhere', 'Pregnant women noticing other pregnant women', 'Seeing evidence related to your interests'], category: 'Information Processing' },
+                { icon: 'fas fa-exchange-alt', name: 'Attribute Substitution', short: 'Substituting easy-to-calculate attribute for complex one.', long: 'Attribute substitution occurs when a judgment that is computationally complex is made by substituting a more easily calculated heuristic attribute. The brain answers an easier question.', examples: ['Judging probability by availability', 'Substituting familiarity for quality', 'Using easy metrics instead of hard ones'], category: 'Information Processing' },
+                { icon: 'fas fa-robot', name: 'Automation Bias', short: 'Over-relying on automated systems.', long: 'Automation bias is our tendency to favor automated suggestions and depend excessively on automated systems, which can lead to errors when automation provides incorrect information.', examples: ['Following GPS into dangerous situations', 'Trusting spell-check over judgment', 'Relying on algorithms without verification'], category: 'Information Processing' },
+                { icon: 'fas fa-stream', name: 'Availability Cascade', short: 'Collective belief gaining plausibility through repetition.', long: 'An availability cascade is a self-reinforcing process in which a collective belief gains more plausibility through its increasing repetition in public discourse. "Repeat something long enough and it will become true."', examples: ['Media coverage creating perceived crises', 'Rumors spreading through repetition', 'Public discourse reinforcing beliefs'], category: 'Information Processing' },
+                { icon: 'fas fa-wave-square', name: 'Bandwagon Effect', short: 'Doing or believing things because many others do.', long: 'The bandwagon effect is the tendency to do or believe things because many other people do or believe the same. Popularity drives adoption.', examples: ['Following fashion trends', 'Adopting popular opinions', 'Voting for likely winners'], category: 'Information Processing' },
+                { icon: 'fas fa-heart', name: 'Compassion Fade', short: 'More compassion for few identifiable victims than many anonymous.', long: 'Compassion fade is the tendency to behave more compassionately towards a small number of identifiable victims than to a large number of anonymous ones. Statistics don\'t inspire emotion.', examples: ['Single identified victim eliciting more aid', 'Small tragedies mattering more than large statistics', 'Individual stories vs. mass suffering'], category: 'Information Processing' },
+                { icon: 'fas fa-history', name: 'Conservatism Bias', short: 'Insufficiently revising beliefs with new evidence.', long: 'Conservatism bias is the tendency to insufficiently revise one\'s beliefs when presented with new evidence. We anchor to initial beliefs.', examples: ['Holding outdated beliefs despite new data', 'Slow to update views', 'Anchoring to initial information'], category: 'Information Processing' },
+                { icon: 'fas fa-dollar-sign', name: 'Denomination Effect', short: 'Spending more with small vs large denominations.', long: 'The denomination effect is the tendency to spend more money when it is denominated in small amounts like coins rather than large amounts like bills.', examples: ['Reluctant to break large bills', 'Spending coins more freely than bills', 'Large bills feeling more valuable'], category: 'Information Processing' },
+                { icon: 'fas fa-puzzle-piece', name: 'Dunning-Kruger Effect', short: 'Low ability overestimate, experts underestimate competence.', long: 'People with limited knowledge or competence greatly overestimate their ability, while true experts tend to underestimate theirs. Incompetence prevents recognizing incompetence.', examples: ['Novices being overconfident', 'Experts doubting their expertise', 'Ignorance breeding confidence'], category: 'Information Processing' },
+                { icon: 'fas fa-stream', name: 'Fluency Heuristic', short: 'Smoother processing suggests higher value.', long: 'The fluency heuristic is when an object processed more fluently, faster, or smoothly is judged to have higher value. Easy-to-process information seems more true.', examples: ['Clear communication seeming more credible', 'Simple explanations preferred', 'Smooth processing suggesting truth'], category: 'Information Processing' },
+                { icon: 'fas fa-bullseye', name: 'Focusing Effect', short: 'Overemphasizing one aspect while neglecting others.', long: 'The focusing effect occurs when we place too much emphasis on a single aspect of an event, decision, or situation, causing that factor to overshadow other important considerations.', examples: ['Thinking salary increases make you happier than they do', 'Overweighting one product feature', 'Believing location determines happiness'], category: 'Information Processing' },
+                { icon: 'fas fa-palette', name: 'Framing Effect', short: 'Drawing different conclusions based on presentation.', long: 'The framing effect is the tendency to draw different conclusions from the same information depending on how that information is presented or framed.', examples: ['Preferring "95% fat-free" over "5% fat"', 'Reacting to "10% failure" vs "90% success"', 'Positive vs. negative framing of policies'], category: 'Information Processing' },
+                { icon: 'fas fa-wrench', name: 'Functional Fixedness', short: 'Seeing objects only in traditional function.', long: 'Functional fixedness is a cognitive bias that limits a person to using an object only in the way it is traditionally used, preventing creative problem-solving.', examples: ['Not seeing alternative uses for tools', 'Missing creative solutions', 'Being stuck in conventional thinking'], category: 'Information Processing' },
+                { icon: 'fas fa-info-circle', name: 'Information Bias', short: 'Seeking information even when it can\'t affect action.', long: 'Information bias is the tendency to seek information even when it cannot affect the action to be taken. More information feels better even when useless.', examples: ['Over-researching decisions', 'Seeking unnecessary medical tests', 'Analysis paralysis'], category: 'Information Processing' },
+                { icon: 'fas fa-eye-slash', name: 'Ostrich Effect', short: 'Avoiding negative information by ignoring it.', long: 'The ostrich effect is the tendency to avoid dangerous or negative information by simply not acknowledging it. People bury their heads in the sand.', examples: ['Not checking bank statements when in debt', 'Avoiding health checkups', 'Ignoring climate data'], category: 'Information Processing' },
+                { icon: 'fas fa-ruler', name: 'Quantification Bias', short: 'Overweighting measured metrics vs unquantifiable values.', long: 'Quantification bias is the tendency to ascribe more weight to measured or quantified metrics than to unquantifiable values. What gets measured gets managed, even if wrong.', examples: ['Focusing on test scores over learning', 'Prioritizing quantifiable goals', 'Ignoring important unmeasurable factors'], category: 'Information Processing' },
+                { icon: 'fas fa-volume-up', name: 'Salience Bias', short: 'Focusing on prominent or emotionally striking features.', long: 'Salience bias is our tendency to focus on items or information that are more prominent or emotionally striking and ignore those that are unremarkable, even when this difference is often irrelevant by objective standards.', examples: ['Vivid stories dominating decision-making', 'Dramatic events overshadowing statistics', 'Memorable examples driving judgments'], category: 'Information Processing' },
+                { icon: 'fas fa-comment-dots', name: 'Saying is Believing Effect', short: 'Tuned message becomes seen as own thoughts.', long: 'The saying is believing effect is when communicating a socially tuned message to an audience leads to bias of identifying the tuned message as one\'s own thoughts.', examples: ['Believing your own spin', 'Adopting positions you argue', 'Tailored messages becoming beliefs'], category: 'Information Processing' },
+                { icon: 'fas fa-filter', name: 'Selection Bias', short: 'Non-random sample leading to unrepresentative results.', long: 'Selection bias happens when members of a statistical sample are not chosen completely at random, which leads to the sample not being representative of the population.', examples: ['Biased polling samples', 'Non-representative research groups', 'Skewed survey respondents'], category: 'Information Processing' },
+                { icon: 'fas fa-filter', name: 'Selective Perception', short: 'Filtering information based on expectations.', long: 'Selective perception causes us to filter observations through the lens of existing beliefs and expectations, often causing us to see what we expect to see rather than what\'s actually there.', examples: ['Referees favoring the home team', 'Seeing threats confirming fears', 'Interpreting neutral behavior through prejudices'], category: 'Information Processing' },
+                { icon: 'fas fa-plus-circle', name: 'Subadditivity Effect', short: 'Judging whole as less than sum of parts.', long: 'The subadditivity effect is the tendency to judge the probability of the whole to be less than the probabilities of the parts. The whole seems less likely than its components.', examples: ['Parts summing to more than whole', 'Categories exceeding total', 'Component probabilities not adding up'], category: 'Information Processing' },
+                { icon: 'fas fa-check-double', name: 'Truth Bias', short: 'Inclination to believe others regardless of truth.', long: 'Truth bias is people\'s inclination towards believing, to some degree, the communication of another person, regardless of whether or not that person is actually lying or being untruthful.', examples: ['Default assumption of honesty', 'Believing statements at face value', 'Trusting communication'], category: 'Information Processing' },
+                { icon: 'fas fa-calculator', name: 'Value Selection Bias', short: 'Relying on existing numerical data in unfamiliar contexts.', long: 'Value selection bias is the tendency to rely on existing numerical data when reasoning in an unfamiliar context, even if calculation or numerical manipulation is required.', examples: ['Using available numbers regardless of relevance', 'Anchoring to numerical data', 'Preferring quantified information'], category: 'Information Processing' }
+            ],
+            memory: [
+                { icon: 'fas fa-border-all', name: 'Boundary Extension', short: 'Remembering backgrounds as larger than foregrounds.', long: 'Boundary extension is remembering the background of an image as being larger or more expansive than the foreground. Our memory extends scene boundaries.', examples: ['Recalling more of scene edges than present', 'Remembering wider camera angles', 'Expanding mental image boundaries'], category: 'Memory' },
+                { icon: 'fas fa-star-half', name: 'Bizarreness Effect', short: 'Bizarre material remembered better than common.', long: 'The bizarreness effect is the phenomenon where bizarre or unusual material is better remembered than common material. Distinctive items stand out in memory.', examples: ['Remembering unusual events', 'Weird facts being memorable', 'Strange items easier to recall'], category: 'Memory' },
+                { icon: 'fas fa-baby-carriage', name: 'Childhood Amnesia', short: 'Few memories from before age four.', long: 'Childhood amnesia is the retention of few memories from before the age of four. Early childhood memories are poorly retained or recalled.', examples: ['Limited recall of early childhood', 'Sparse memories before age 4', 'Early years largely forgotten'], category: 'Memory' },
+                { icon: 'fas fa-check-square', name: 'Choice-Supportive Bias', short: 'Remembering choices as better than they were.', long: 'The tendency to remember one\'s choices as better than they actually were. We retroactively improve past decisions in memory.', examples: ['Past decisions seeming wiser in retrospect', 'Remembering choices positively', 'Forgotten downsides of past choices'], category: 'Memory' },
+                { icon: 'fas fa-sync', name: 'Consistency Bias', short: 'Remembering past attitudes as resembling present.', long: 'Consistency bias is incorrectly remembering one\'s past attitudes and behavior as resembling present attitudes and behavior. We assume we\'ve always felt as we do now.', examples: ['Thinking you always felt as you do now', 'Misremembering past political views', 'Believing past preferences matched current ones'], category: 'Memory' },
+                { icon: 'fas fa-adjust', name: 'Contrast Effect', short: 'Perception enhanced or reduced by recent contrast.', long: 'The contrast effect is the enhancement or reduction of a certain stimulus\'s perception when compared with a recently observed, contrasting object.', examples: ['Warm water feeling hot after cold', 'Prices seeming lower after seeing high ones', 'Perception altered by context'], category: 'Memory' },
+                { icon: 'fas fa-people-group', name: 'Cross-Race Effect', short: 'Difficulty identifying members of other races.', long: 'The cross-race effect is the tendency for people of one race to have difficulty identifying members of a race other than their own. Own-race faces are better remembered.', examples: ['Difficulty recognizing other-race faces', 'Better memory for own-race individuals', 'Cross-cultural recognition challenges'], category: 'Memory' },
+                { icon: 'fas fa-lightbulb', name: 'Cryptomnesia', short: 'Mistaking a memory for novel thought.', long: 'Cryptomnesia is when a memory is mistaken for novel thought or imagination because there is no subjective experience of it being a memory. Unintentional plagiarism.', examples: ['Unintentional plagiarism', 'Thinking you invented something you heard before', 'Believing a memory is an original idea'], category: 'Memory' },
+                { icon: 'fas fa-search', name: 'Cue-Dependent Forgetting', short: 'Out-of-context memories harder to retrieve.', long: 'Cue-dependent forgetting is the context effect where cognition and memory are dependent on context, such that out-of-context memories are more difficult to retrieve than in-context memories.', examples: ['Forgetting items without environmental cues', 'Room-dependent memory', 'Context affecting recall'], category: 'Memory' },
+                { icon: 'fas fa-chart-line', name: 'Declinism', short: 'Viewing past favorably and future unfavorably.', long: 'Declinism is the predisposition to view the past favorably (rosy retrospection) and the future unfavorably. Things were better before and will get worse.', examples: ['Believing the past was better', 'Pessimism about the future', 'Nostalgia for earlier times'], category: 'Memory' },
+                { icon: 'fas fa-hourglass', name: 'Duration Neglect', short: 'Neglecting duration when determining episode value.', long: 'Duration neglect is the neglect of the duration of an episode in determining its value. Only peaks and ends matter, not length.', examples: ['Duration not affecting memory of events', 'Short vs long experiences judged similarly', 'Time ignored in retrospection'], category: 'Memory' },
+                { icon: 'fas fa-user-circle', name: 'Egocentric Bias', short: 'Recalling past in self-serving manner.', long: 'Egocentric bias causes us to remember our past in ways that enhance our self-image. We recall ourselves as more central and our contributions as greater.', examples: ['Remembering your contributions more than others\'', 'Recalling yourself as more central to events', 'Overestimating your past performance'], category: 'Memory' },
+                { icon: 'fas fa-face-smile', name: 'Euphoric Recall', short: 'Remembering past experiences favorably.', long: 'Euphoric recall is the tendency to remember past experiences favorably while overlooking bad experiences associated with them. Selective positive memory.', examples: ['Romanticizing past experiences', 'Forgetting negative aspects', 'Rose-colored memories'], category: 'Memory' },
+                { icon: 'fas fa-rainbow', name: 'Fading Affect Bias', short: 'Negative emotions fading faster than positive in memory.', long: 'Over time, the negative emotions associated with memories fade more quickly than positive emotions. Bad feelings about past events diminish faster.', examples: ['Difficult times seeming less painful in retrospect', 'Good memories staying emotionally vivid', 'Past hardships losing their sting'], category: 'Memory' },
+                { icon: 'fas fa-ghost', name: 'False Memory', short: 'Imagination mistaken for memory.', long: 'False memory is where imagination is mistaken for a memory. People remember events that never happened or remember them differently from how they occurred.', examples: ['Remembering events that didn\'t happen', 'Confabulating details', 'Imagined events becoming memories'], category: 'Memory' },
+                { icon: 'fas fa-fingerprint', name: 'False Uniqueness Bias', short: 'Seeing your projects as more singular than they are.', long: 'False uniqueness bias is the tendency to see your projects and yourself as more singular than they actually are. Underestimating how common you are.', examples: ['Thinking your ideas are unique', 'Overestimating your distinctiveness', 'Believing your situation is special'], category: 'Memory' },
+                { icon: 'fas fa-wifi', name: 'Frequency Illusion', short: 'Noticing something then seeing it everywhere.', long: 'The frequency illusion, also called Baader-Meinhof phenomenon, is when something recently noticed suddenly seems to appear with improbable frequency. Once aware, you see it everywhere.', examples: ['Noticing a word then seeing it everywhere', 'Car you just learned about appearing often', 'Recently learned facts seeming common'], category: 'Memory' },
+                { icon: 'fas fa-venus-mars', name: 'Gender Differences in Eyewitness Memory', short: 'Remembering more details about same gender.', long: 'The tendency for a witness to remember more details about someone of the same gender. Gender affects what we notice and recall.', examples: ['Better recall of same-gender details', 'Gender-specific memory patterns', 'Differential attention by gender'], category: 'Memory' },
+                { icon: 'fas fa-user-pen', name: 'Generation Effect', short: 'Self-generated information remembered better.', long: 'The generation effect is that self-generated information is remembered best. We better recall statements we generated than similar statements generated by others.', examples: ['Better memory for own ideas', 'Self-created content more memorable', 'Active generation aiding recall'], category: 'Memory' },
+                { icon: 'fas fa-search', name: 'Google Effect', short: 'Forgetting information readily available online.', long: 'The Google effect is the tendency to forget information that can be found readily online by using Internet search engines. External memory reduces internal memory.', examples: ['Not remembering facts you can Google', 'Relying on search instead of memory', 'Digital amnesia'], category: 'Memory' },
+                { icon: 'fas fa-face-grin-squint', name: 'Humor Effect', short: 'Humorous items more easily remembered.', long: 'The humor effect is that humorous items are more easily remembered than non-humorous ones, which might be explained by distinctiveness, increased processing time, or emotional arousal.', examples: ['Remembering jokes and funny stories', 'Humorous ads being memorable', 'Funny content easier to recall'], category: 'Memory' },
+                { icon: 'fas fa-clock-rotate-left', name: 'Hindsight Bias', short: 'The "I knew it all along" effect.', long: 'Hindsight bias, sometimes called the "I-knew-it-all-along" effect, is the tendency to see past events as having been predictable before they happened.', examples: ['Claiming you predicted election results', 'Saying you knew a relationship would fail', 'Believing you foresaw company outcomes'], category: 'Memory' },
+                { icon: 'fas fa-handshake', name: 'Implicit Association', short: 'Speed of word matching depends on association strength.', long: 'Implicit association is where the speed with which people can match words depends on how closely they are associated. Strong associations enable faster processing.', examples: ['Related words matched faster', 'Association strength affecting speed', 'Implicit connections in memory'], category: 'Memory' },
+                { icon: 'fas fa-stopwatch', name: 'Lag Effect', short: 'Spaced studying more effective than cramming.', long: 'The lag effect is the phenomenon whereby learning is greater when studying is spread out over time, as opposed to studying the same amount in a single session.', examples: ['Distributed practice beating cramming', 'Spaced repetition working better', 'Time between study sessions helping'], category: 'Memory' },
+                { icon: 'fas fa-layer-group', name: 'Levels-of-Processing Effect', short: 'Different encoding methods have different effectiveness.', long: 'The levels-of-processing effect is that different methods of encoding information into memory have different levels of effectiveness. Deeper processing creates stronger memories.', examples: ['Semantic encoding better than phonetic', 'Meaningful processing aiding memory', 'Deep vs shallow processing'], category: 'Memory' },
+                { icon: 'fas fa-water', name: 'Leveling and Sharpening', short: 'Memory distorted by loss of details over time.', long: 'Leveling and sharpening are memory distortions introduced by the loss of details (leveling) concurrent with selective recollection of certain details that take on exaggerated significance (sharpening).', examples: ['Stories simplified with retelling', 'Details lost and exaggerated', 'Selective enhancement of memories'], category: 'Memory' },
+                { icon: 'fas fa-list', name: 'List-Length Effect', short: 'Smaller percentage but more absolute items in longer lists.', long: 'A smaller percentage of items are remembered in a longer list, but as the length of the list increases, the absolute number of items remembered increases as well.', examples: ['Proportionally fewer but more total items recalled', 'List length affecting memory', 'Trade-off in list recall'], category: 'Memory' },
+                { icon: 'fas fa-ban', name: 'Memory Inhibition', short: 'Shown items making others harder to retrieve.', long: 'Memory inhibition is being shown some items from a list makes it harder to retrieve the other items. Selective retrieval interferes with other memories.', examples: ['Cued items blocking others', 'Retrieval-induced forgetting', 'Practice effects on memory'], category: 'Memory' },
+                { icon: 'fas fa-exclamation-triangle', name: 'Misinformation Effect', short: 'Memory becoming less accurate due to interference.', long: 'The misinformation effect is memory becoming less accurate because of interference from post-event information. Later information contaminates original memory.', examples: ['Memory changing after hearing others\' accounts', 'Misremembering after news coverage', 'False memories from suggestive questions'], category: 'Memory' },
+                { icon: 'fas fa-volume-up', name: 'Modality Effect', short: 'Higher recall for list end when heard vs read.', long: 'The modality effect is that memory recall is higher for the last items of a list when the list items were received via speech than when received through writing.', examples: ['Spoken lists recalled better at end', 'Auditory vs visual memory differences', 'Hearing aiding recency'], category: 'Memory' },
+                { icon: 'fas fa-cloud', name: 'Mood-Congruent Memory Bias', short: 'Better recall of mood-matching information.', long: 'Mood-congruent memory bias, also called state-dependent memory, is the improved recall of information congruent with one\'s current mood. Sad people remember sad things.', examples: ['Happy memories when happy', 'Sad thoughts when depressed', 'Mood affecting accessible memories'], category: 'Memory' },
+                { icon: 'fas fa-thumbs-down', name: 'Negativity Bias', short: 'Better recall of unpleasant than pleasant memories.', long: 'Negativity bias is the phenomenon of having better recall of unpleasant memories than pleasant ones. Negative experiences stick better.', examples: ['Remembering criticism more than praise', 'Bad events more memorable', 'Negative information recalled better'], category: 'Memory' },
+                { icon: 'fas fa-arrow-right', name: 'Next-in-Line Effect', short: 'Diminished recall for person who spoke before you.', long: 'When taking turns speaking in a group using a predetermined order, people tend to have diminished recall for the words of the person who spoke immediately before them.', examples: ['Not remembering previous speaker', 'Anxiety affecting memory', 'Rehearsal interfering with encoding'], category: 'Memory' },
+                { icon: 'fas fa-list-check', name: 'Part-List Cueing Effect', short: 'Shown items making retrieval of others harder.', long: 'The part-list cueing effect is that being shown some items from a list and later retrieving one item causes it to become harder to retrieve the other items.', examples: ['Cues hindering rather than helping', 'Partial information blocking full recall', 'Cueing interfering with memory'], category: 'Memory' },
+                { icon: 'fas fa-star-half-alt', name: 'Peak-End Rule', short: 'Judging experiences by peaks and endings.', long: 'The peak-end rule is that people judge past experiences based almost entirely on how they were at their peak (most intense point) and at their end, rather than the average of every moment.', examples: ['Remembering vacations by highlights and last day', 'Judging medical procedures by worst moment and relief', 'Rating movies by climax and ending'], category: 'Memory' },
+                { icon: 'fas fa-eye', name: 'Perky Effect', short: 'Real images can influence or be misremembered as imagined.', long: 'The Perky effect is where real images can influence imagined images, or be misremembered as imagined rather than real. Perception and imagination blur.', examples: ['Real stimuli affecting imagination', 'Confusing perceived with imagined', 'Blurred reality and imagination'], category: 'Memory' },
+                { icon: 'fas fa-clock', name: 'Persistence', short: 'Unwanted recurrence of traumatic event memories.', long: 'Persistence is the unwanted recurrence of memories of a traumatic event. Intrusive memories that won\'t go away.', examples: ['Flashbacks of trauma', 'Intrusive memories', 'Persistent traumatic recall'], category: 'Memory' },
+                { icon: 'fas fa-image', name: 'Picture Superiority Effect', short: 'Concepts learned via pictures recalled better than words.', long: 'The picture superiority effect is the notion that concepts learned by viewing pictures are more easily and frequently recalled than concepts learned by viewing their written word form.', examples: ['Pictures remembered better than words', 'Visual learning advantage', 'Images more memorable than text'], category: 'Memory' },
+                { icon: 'fas fa-trophy', name: 'Placement Bias', short: 'Remembering ourselves relative to our self-ratings.', long: 'Placement bias is the tendency to remember ourselves to be better than others at tasks where we rate ourselves above average, and worse than others at tasks where we rate ourselves below average.', examples: ['Biased comparative memory', 'Self-rating affecting recall', 'Remembering relative to self-perception'], category: 'Memory' },
+                { icon: 'fas fa-smile', name: 'Positivity Effect', short: 'Older adults favor good over bad in memories.', long: 'The positivity effect is older adults\' tendency to favor good over bad information in their memories. With age, positive memories dominate.', examples: ['Elderly remembering positives', 'Age improving memory tone', 'Later life optimism in recall'], category: 'Memory' },
+                { icon: 'fas fa-bolt', name: 'Primacy Effect', short: 'Items at beginning of list better recalled.', long: 'The primacy effect is where items at the beginning of a list are more easily recalled. First items get more rehearsal and attention.', examples: ['Remembering list beginnings', 'First impressions lasting', 'Opening information sticking'], category: 'Memory' },
+                { icon: 'fas fa-book-open', name: 'Processing Difficulty Effect', short: 'Information taking longer to read is better remembered.', long: 'The processing difficulty effect is that information that takes longer to read and is thought about more (processed with more difficulty) is more easily remembered.', examples: ['Effortful learning aiding memory', 'Difficulty enhancing retention', 'Struggle improving recall'], category: 'Memory' },
+                { icon: 'fas fa-forward', name: 'Recency Effect', short: 'Items at end of sequence easier to recall.', long: 'The recency effect is that items at the end of a sequence are the easiest to recall. Recent items are still in working memory.', examples: ['Remembering the last candidate interviewed', 'Being influenced by recent reviews', 'Recalling presentation endings clearly'], category: 'Memory' },
+                { icon: 'fas fa-clock', name: 'Recency Illusion', short: 'Believing noticed phenomenon is itself recent.', long: 'The recency illusion is believing that a phenomenon you\'ve noticed only recently is itself recent, when it\'s actually long-established. Confusing personal discovery with novelty.', examples: ['Thinking new word is new usage', 'Assuming recent awareness means recent phenomenon', 'Confusing discovery with creation'], category: 'Memory' },
+                { icon: 'fas fa-calendar', name: 'Reminiscence Bump', short: 'More personal events recalled from adolescence and early adulthood.', long: 'The reminiscence bump is the recalling of more personal events from adolescence and early adulthood than from other lifetime periods. Ages 10-30 dominate memory.', examples: ['Vivid memories from youth', 'Teens and twenties most memorable', 'Early adulthood memories standing out'], category: 'Memory' },
+                { icon: 'fas fa-ban', name: 'Repetition Blindness', short: 'Difficulty remembering more than one instance of sequence.', long: 'Repetition blindness is unexpected difficulty in remembering more than one instance of a visual sequence. Repeated items seem like one occurrence.', examples: ['Missing repeated words', 'Not noticing duplicate items', 'Repetition reducing detection'], category: 'Memory' },
+                { icon: 'fas fa-rose', name: 'Rosy Retrospection', short: 'Remembering past as better than it was.', long: 'Rosy retrospection is the tendency to remember the past as having been better than it really was. The good old days weren\'t always that good.', examples: ['Romanticizing "the good old days"', 'Nostalgia for past decades', 'Idealizing previous relationships'], category: 'Memory' },
+                { icon: 'fas fa-user-tag', name: 'Self-Relevance Effect', short: 'Memories relating to self better recalled.', long: 'The self-relevance effect is that memories relating to the self are better recalled than similar information relating to others. Self-reference aids memory.', examples: ['Remembering self-related information', 'Personal connection aiding recall', 'Self-reference effect'], category: 'Memory' },
+                { icon: 'fas fa-list-ol', name: 'Serial Position Effect', short: 'Items at beginning and end recalled best.', long: 'The serial position effect is that items near the end and beginning of a sequence are the easiest to recall, while items in the middle are the least likely to be remembered.', examples: ['Remembering beginning and end of lists', 'Middle items forgotten', 'Primacy and recency combined'], category: 'Memory' },
+                { icon: 'fas fa-users-gear', name: 'Social Cryptomnesia', short: 'Forgetting origin of societal change.', long: 'Social cryptomnesia is society\'s failure to remember the origin of a change. People know change occurred but forget who made the sacrifices to bring it about.', examples: ['Forgetting civil rights leaders\' struggles', 'Not crediting change agents', 'Collective amnesia about activism'], category: 'Memory' },
+                { icon: 'fas fa-map-marker-alt', name: 'Source Confusion', short: 'Remembering information but not its source.', long: 'Source confusion is when episodic memories are confused with other information, creating distorted memories. You remember the content but misattribute the source.', examples: ['Thinking you experienced something you heard about', 'Confusing dreams with reality', 'Misattributing quotes'], category: 'Memory' },
+                { icon: 'fas fa-clock', name: 'Spacing Effect', short: 'Repeated exposure over time better than massed.', long: 'The spacing effect is that information is better recalled if exposure to it is repeated over a long span of time rather than a short one. Distributed beats massed practice.', examples: ['Spaced learning beating cramming', 'Distributed practice advantage', 'Time between exposures helping'], category: 'Memory' },
+                { icon: 'fas fa-tags', name: 'Stereotype Bias', short: 'Memory distorted toward stereotypes.', long: 'Stereotype bias is memory distorted toward stereotypes, such as racial or gender stereotypes. Memories conform to social categories.', examples: ['Remembering events consistent with stereotypes', 'Bias in eyewitness memory', 'Stereotypes affecting recall'], category: 'Memory' },
+                { icon: 'fas fa-ellipsis-h', name: 'Suffix Effect', short: 'Recency diminished by appending sound item.', long: 'The suffix effect is diminishment of the recency effect because a sound item is appended to the list that the subject is not required to recall. Irrelevant ending disrupts memory.', examples: ['Final irrelevant item hurting recall', 'Sound suffix reducing recency', 'Ending interference'], category: 'Memory' },
+                { icon: 'fas fa-brain', name: 'Suggestibility', short: 'Ideas suggested by questioner mistaken for memory.', long: 'Suggestibility is where ideas suggested by a questioner are mistaken for memory. Leading questions create false memories.', examples: ['Leading questions creating memories', 'Suggestions becoming recall', 'Interrogation affecting memory'], category: 'Memory' },
+                { icon: 'fas fa-compress-arrows-alt', name: 'Telescoping Effect', short: 'Recent events seem remote, remote events seem recent.', long: 'The telescoping effect is the tendency to displace recent events backwards in time and remote events forward in time. Time estimation is compressed.', examples: ['Thinking recent events happened longer ago', 'Feeling like old events were more recent', 'Misjudging time since past experiences'], category: 'Memory' },
+                { icon: 'fas fa-graduation-cap', name: 'Testing Effect', short: 'Rewriting information aids recall better than rereading.', long: 'The testing effect is that information is more easily recalled if it has been read by rewriting rather than rereading. Retrieval practice strengthens memory.', examples: ['Testing improving retention', 'Active recall beating passive review', 'Practice tests aiding learning'], category: 'Memory' },
+                { icon: 'fas fa-comment-dots', name: 'Tip of the Tongue', short: 'Recalling parts but unable to recall whole item.', long: 'The tip of the tongue phenomenon is when a subject is able to recall parts of an item or related information but is frustratingly unable to recall the whole item. Blocking interferes.', examples: ['Almost remembering a name', 'Knowing but can\'t say', 'Partial recall with blocking'], category: 'Memory' },
+                { icon: 'fas fa-quote-left', name: 'Verbatim Effect', short: 'Gist remembered better than exact wording.', long: 'The verbatim effect is that the gist of what someone has said is better remembered than the verbatim wording. We recall meaning, not exact words.', examples: ['Remembering ideas not exact words', 'Gist memory advantage', 'Meaning over wording'], category: 'Memory' },
+                { icon: 'fas fa-star', name: 'Von Restorff Effect', short: 'Distinctive item more likely remembered.', long: 'The von Restorff effect is that an item that sticks out is more likely to be remembered than other items. Distinctive items are better recalled.', examples: ['Unusual items standing out', 'Isolated items remembered', 'Distinctiveness aiding memory'], category: 'Memory' },
+                { icon: 'fas fa-tasks', name: 'Zeigarnik Effect', short: 'Uncompleted tasks remembered better than completed.', long: 'The Zeigarnik effect is that uncompleted or interrupted tasks are remembered better than completed ones. Unfinished business stays in mind.', examples: ['Remembering incomplete tasks', 'Unfinished work nagging', 'Interruption enhancing memory'], category: 'Memory' }
+            ],
+            probability: [
+                { icon: 'fas fa-chart-bar', name: 'Availability Heuristic', short: 'Overestimating likelihood of easily recalled events.', long: 'The availability heuristic causes us to judge the probability of events based on how easily examples come to mind. Recent, vivid, or emotional events seem more common.', examples: ['Overestimating plane crash risk after hearing about one', 'Thinking crime rates are rising after watching news', 'Judging quality by memorable reviews'], category: 'Probability' },
+                { icon: 'fas fa-percentage', name: 'Base Rate Fallacy', short: 'Ignoring statistical base rates for specific information.', long: 'The base rate fallacy occurs when we ignore statistical base rates (general information) and focus instead on specific individual information, leading to poor probability judgments.', examples: ['Ignoring disease prevalence in diagnosis', 'Overweighting anecdotes vs. data', 'Judging probability from stereotypes'], category: 'Probability' },
+                { icon: 'fas fa-cloud', name: 'Clustering Illusion', short: 'Seeing patterns in random data.', long: 'The clustering illusion is our tendency to perceive patterns, trends, or clusters in random data where none exist. We see meaning in randomness.', examples: ['Seeing "hot hands" in basketball', 'Finding patterns in stock randomness', 'Believing in lucky streaks'], category: 'Probability' },
+                { icon: 'fas fa-code-branch', name: 'Conjunction Fallacy', short: 'Specific conditions seeming more probable than general.', long: 'The conjunction fallacy is our tendency to think that specific combined conditions are more likely than a single general one, even though this violates probability laws.', examples: ['Linda problem: feminist bank teller vs. bank teller', 'Detailed scenarios seeming more likely', 'Specificity increasing perceived probability'], category: 'Probability' },
+                { icon: 'fas fa-ban', name: 'Extension Neglect', short: 'Not sufficiently considering sample size.', long: 'Extension neglect occurs where the quantity of the sample size is not sufficiently taken into consideration when assessing the outcome, relevance or judgment.', examples: ['Ignoring sample size differences', 'Small samples given too much weight', 'Quantity not affecting judgments'], category: 'Probability' },
+                { icon: 'fas fa-dice-six', name: 'Gambler\'s Fallacy', short: 'Believing past random events affect future probabilities.', long: 'The gambler\'s fallacy is the mistaken belief that if something happens more frequently than normal during a given period, it will happen less frequently in the future (or vice versa).', examples: ['Thinking a coin is "due" for heads', 'Believing lottery numbers that haven\'t appeared are more likely', 'Expecting winning streaks to end'], category: 'Probability' },
+                { icon: 'fas fa-weight', name: 'Hard-Easy Effect', short: 'Overestimating ability on hard tasks, underestimating on easy.', long: 'The hard-easy effect is the tendency to overestimate one\'s ability to accomplish hard tasks and underestimate one\'s ability to accomplish easy tasks.', examples: ['Confident on difficult problems', 'Underconfident on simple tasks', 'Calibration errors'], category: 'Probability' },
+                { icon: 'fas fa-fire', name: 'Hot-Hand Fallacy', short: 'Believing success leads to more success in random events.', long: 'The hot-hand fallacy is the belief that a person who has experienced success with a random event has a greater chance of further success in additional attempts.', examples: ['Believing basketball players "get hot"', 'Gamblers thinking they\'re on a roll', 'Expecting winning streaks to continue'], category: 'Probability' },
+                { icon: 'fas fa-thermometer-empty', name: 'Insensitivity to Sample Size', short: 'Under-expecting variation in small samples.', long: 'Insensitivity to sample size is the tendency to under-expect variation in small samples. Small samples are treated like large ones.', examples: ['Not accounting for small sample variance', 'Generalizing from few instances', 'Ignoring sample size effects'], category: 'Probability' },
+                { icon: 'fas fa-gamepad', name: 'Ludic Fallacy', short: 'Misapplying game-like probabilities to real life.', long: 'The ludic fallacy is the misuse of games and structured probability models to understand uncertainty in the real world. Real life isn\'t a casino.', examples: ['Using casino odds to model real-world risk', 'Applying simplified models to complex situations', 'Treating life like a game with known odds'], category: 'Probability' },
+                { icon: 'fas fa-ban', name: 'Neglect of Probability', short: 'Disregarding probability in uncertain decisions.', long: 'Neglect of probability is the tendency to completely disregard probability information when making a decision under uncertainty. Binary thinking replaces probabilistic.', examples: ['Buying lottery tickets despite low odds', 'Extreme fear of rare events', 'Ignoring weather probability'], category: 'Probability' },
+                { icon: 'fas fa-balance-scale', name: 'Probability Matching', short: 'Sub-optimally matching choice to reward probability.', long: 'Probability matching is sub-optimal matching of the probability of choices with the probability of reward in a stochastic context. People match rather than maximize.', examples: ['Choosing proportionally rather than optimally', 'Not always picking best option', 'Matching behavior to probabilities'], category: 'Probability' },
+                { icon: 'fas fa-arrows-alt-h', name: 'Regression Toward the Mean', short: 'Failing to account for natural statistical variation.', long: 'We often fail to recognize that extreme performances tend to be followed by more average performances. This is statistical regression, not causation.', examples: ['Attributing improvement to intervention rather than regression', 'Sports sophomore slumps', 'Expecting extreme performances to continue'], category: 'Probability' },
+                { icon: 'fas fa-theater-masks', name: 'Representativeness Heuristic', short: 'Judging probability by resemblance to stereotypes.', long: 'We estimate the probability of an event by how similar it is to a prototype or stereotype, often ignoring actual statistical probability and other relevant information.', examples: ['Assuming quiet people are librarians', 'Judging profession from appearance', 'Stereotyping from limited information'], category: 'Probability' },
+                { icon: 'fas fa-plus-circle', name: 'Subadditivity Effect', short: 'Whole probability judged less than sum of parts.', long: 'The subadditivity effect is the tendency to judge the probability of the whole to be less than the probabilities of its mutually exclusive parts.', examples: ['Parts adding to more than whole', 'Components exceeding total probability', 'Probability judgment errors'], category: 'Probability' }
+            ],
+            social: [
+                { icon: 'fas fa-video', name: 'Actor-Observer Bias', short: 'Explaining own behavior situationally, others\' dispositionally.', long: 'We attribute our own actions to situational factors while attributing others\' actions to their character. We make exceptions for ourselves.', examples: ['You were distracted, they\'re careless', 'You had reasons, they made excuses', 'Your context matters, theirs doesn\'t'], category: 'Social' },
+                { icon: 'fas fa-user-friends', name: 'Assumed Similarity Bias', short: 'Assuming others have more traits in common with you.', long: 'Assumed similarity bias is where an individual assumes that others have more traits in common with them than those others actually do. We project ourselves onto others.', examples: ['Assuming others share your views', 'Expecting similar preferences', 'Projecting your traits onto others'], category: 'Social' },
+                { icon: 'fas fa-crown', name: 'Authority Bias', short: 'Overvaluing opinions of authority figures.', long: 'Authority bias is the tendency to attribute greater accuracy to the opinion of an authority figure, unrelated to its content, and be more influenced by that opinion.', examples: ['Trusting doctors even when wrong', 'Following orders without question', 'Accepting expert opinions uncritically'], category: 'Social' },
+                { icon: 'fas fa-baby', name: 'Baby Face Bias', short: 'Perceiving baby-faced people as more innocent.', long: 'People with baby-faced features are perceived as more innocent, trustworthy, and less capable than others. Facial features affect judgments.', examples: ['Juries giving lighter sentences to baby-faced defendants', 'Hiring bias based on facial features', 'Assumptions about competence from appearance'], category: 'Social' },
+                { icon: 'fas fa-handshake', name: 'Ben Franklin Effect', short: 'More likely to do favors for those you\'ve helped.', long: 'The Ben Franklin effect is where a person who has performed a favor for someone is more likely to do another favor for that person than they would be if they had received a favor from that person.', examples: ['Liking people you help', 'Helping creating affection', 'Favors building rapport'], category: 'Social' },
+                { icon: 'fas fa-eye-slash', name: 'Bias Blind Spot', short: 'Seeing yourself as less biased than others.', long: 'The bias blind spot is the tendency to see oneself as less biased than other people or to be able to identify more cognitive biases in others than in oneself.', examples: ['Recognizing bias in others not self', 'Believing you\'re objective', 'Seeing your own blindness last'], category: 'Social' },
+                { icon: 'fas fa-users-slash', name: 'Bystander Effect', short: 'Less likely to help when others present.', long: 'The bystander effect describes how the presence of others inhibits helping behavior due to diffusion of responsibility. More people means less individual action.', examples: ['Not helping someone because others are around', 'Assuming someone else will report a problem', 'Remaining passive in groups'], category: 'Social' },
+                { icon: 'fas fa-shield-alt', name: 'Defensive Attribution Hypothesis', short: 'More blame as outcome severity or dissimilarity increases.', long: 'Defensive attribution hypothesis is a tendency to attribute more blame to a harm-doer as the outcome becomes more severe or as personal or situational similarity to the victim decreases.', examples: ['Blaming victims who seem different', 'More blame for worse outcomes', 'Distance increasing condemnation'], category: 'Social' },
+                { icon: 'fas fa-comments', name: 'False Consensus Effect', short: 'Overestimating how much others agree with you.', long: 'We tend to assume our opinions and preferences are more common and "normal" than they actually are, leading to surprise when others disagree.', examples: ['Assuming others share your political views', 'Thinking your habits are standard', 'Believing your preferences are mainstream'], category: 'Social' },
+                { icon: 'fas fa-user-secret', name: 'False Uniqueness Bias', short: 'Seeing yourself as more unique than you are.', long: 'False uniqueness bias is the tendency to see your projects and yourself as more singular than they actually are. Overestimating your distinctiveness.', examples: ['Thinking your ideas are unique', 'Overestimating your distinctiveness', 'Believing your situation is special'], category: 'Social' },
+                { icon: 'fas fa-theater-masks', name: 'Fundamental Attribution Error', short: 'Overemphasizing personality, underemphasizing situation.', long: 'The fundamental attribution error is the tendency to overemphasize personality-based explanations for behaviors observed in others while under-emphasizing situational influences.', examples: ['They\'re lazy vs. I had a bad day', 'Others fail due to incompetence, you fail due to bad luck', 'Judging others\' mistakes harshly while excusing your own'], category: 'Social' },
+                { icon: 'fas fa-users', name: 'Group Attribution Error', short: 'Individual traits seen as reflecting whole group.', long: 'Group attribution error is the biased belief that the characteristics of an individual group member are reflective of the group as a whole.', examples: ['One member representing entire group', 'Individual behavior attributed to group', 'Stereotyping from single instances'], category: 'Social' },
+                { icon: 'fas fa-sun', name: 'Halo Effect', short: 'One positive trait influences judgment of other traits.', long: 'The halo effect occurs when our positive impression in one area influences our opinion in other unrelated areas. Good in one thing means good in all.', examples: ['Assuming attractive people are more intelligent', 'Believing successful people excel in all areas', 'Thinking good students are also good people'], category: 'Social' },
+                { icon: 'fas fa-fist-raised', name: 'Hostile Attribution Bias', short: 'Interpreting ambiguous behaviors as hostile.', long: 'Hostile attribution bias is the tendency to interpret others\' behaviors as having hostile intent, even when the behavior is ambiguous or benign.', examples: ['Seeing aggression in neutral actions', 'Assuming malicious intent', 'Interpreting accidents as attacks'], category: 'Social' },
+                { icon: 'fas fa-moon', name: 'Horn Effect', short: 'One negative trait influences judgment of other traits.', long: 'The horn effect is the opposite of the halo effect - one negative quality influences perception of all other traits. Bad in one thing means bad in all.', examples: ['Assuming unattractive people are less competent', 'One bad review coloring entire perception', 'Initial negative impression affecting all judgments'], category: 'Social' },
+                { icon: 'fas fa-lightbulb', name: 'Illusion of Asymmetric Insight', short: 'Believing you know others better than they know you.', long: 'The illusion of asymmetric insight is where people perceive their knowledge of their peers to surpass their peers\' knowledge of them. You\'re a mystery, others are transparent.', examples: ['Thinking you understand others', 'Believing others don\'t understand you', 'Asymmetric self-knowledge assumptions'], category: 'Social' },
+                { icon: 'fas fa-eye', name: 'Illusion of Transparency', short: 'Overestimating how well others understand your mental state.', long: 'The illusion of transparency is the tendency to overestimate the degree to which your personal mental state is known by others, and to overestimate how well you understand others.', examples: ['Thinking your nervousness is obvious', 'Believing others know what you\'re thinking', 'Overestimating mutual understanding'], category: 'Social' },
+                { icon: 'fas fa-user-plus', name: 'Impostor Syndrome', short: 'Doubting skills despite evidence of competence.', long: 'Impostor syndrome is a psychological occurrence where an individual doubts their skills, talents, or accomplishments and has a persistent internalized fear of being exposed as a fraud.', examples: ['Successful people feeling like frauds', 'Attributing success to luck', 'Fear of being exposed as incompetent'], category: 'Social' },
+                { icon: 'fas fa-handshake', name: 'In-Group Bias', short: 'Favoring members of your own group.', long: 'In-group bias leads us to favor people who belong to our own groups over those who don\'t, often unconsciously. Us vs. them thinking.', examples: ['Favoring alumni from your school', 'Supporting your hometown team', 'Trusting opinions from your social group'], category: 'Social' },
+                { icon: 'fas fa-smile-wink', name: 'Naïve Cynicism', short: 'Expecting more egocentric bias in others than self.', long: 'Naïve cynicism is expecting more egocentric bias in others than in oneself. Others are selfish, but you\'re fair.', examples: ['Seeing others as biased', 'Thinking others are self-interested', 'Believing in your own fairness'], category: 'Social' },
+                { icon: 'fas fa-eye', name: 'Objectivity Illusion', short: 'Believing you\'re more objective than others.', long: 'The objectivity illusion is the phenomenon where people tend to believe that they are more objective and unbiased than others. Everyone thinks they see clearly.', examples: ['Thinking your view is objective', 'Seeing bias in others', 'Believing in your own rationality'], category: 'Social' },
+                { icon: 'fas fa-globe', name: 'Outgroup Homogeneity Bias', short: 'Seeing outgroup members as more similar.', long: 'We tend to see members of outgroups as more similar to each other than members of our own groups. They all look the same; we are diverse.', examples: ['Thinking "they all look/act the same"', 'Stereotyping other cultures', 'Seeing more diversity in your own group'], category: 'Social' },
+                { icon: 'fas fa-hands-helping', name: 'Outgroup Favoritism', short: 'Disadvantaged groups expressing favorable attitudes toward outgroups.', long: 'Outgroup favoritism is when some socially disadvantaged groups express favorable attitudes and even preferences toward social, cultural, or ethnic groups other than their own.', examples: ['Internalized prejudice', 'Preferring dominant group', 'Self-group derogation'], category: 'Social' },
+                { icon: 'fas fa-chart-line', name: 'Pygmalion Effect', short: 'Others\' expectations affecting target person\'s performance.', long: 'The Pygmalion effect is the phenomenon whereby others\' expectations of a target person affect the target person\'s performance. Expectations become reality.', examples: ['Teachers\' expectations affecting students', 'Manager expectations influencing employees', 'Self-fulfilling prophecies'], category: 'Social' },
+                { icon: 'fas fa-medal', name: 'Self-Serving Bias', short: 'Claiming more responsibility for successes than failures.', long: 'Self-serving bias causes us to attribute our successes to internal factors while blaming external factors for failures. We take credit but deflect blame.', examples: ['Your success is skill, your failure is bad luck', 'Good outcomes are your doing, bad ones aren\'t', 'Taking credit for successes, deflecting blame'], category: 'Social' },
+                { icon: 'fas fa-street-view', name: 'Spotlight Effect', short: 'Overestimating how much others notice about you.', long: 'The spotlight effect causes us to believe people pay more attention to our appearance and behavior than they actually do. You\'re not as observed as you think.', examples: ['Thinking everyone noticed your mistake', 'Overestimating attention to your appearance', 'Believing others remember your embarrassing moments'], category: 'Social' },
+                { icon: 'fas fa-podcast', name: 'Third-Person Effect', short: 'Believing media messages affect others more than yourself.', long: 'The third-person effect is a tendency to believe that mass-communicated media messages have a greater effect on others than on themselves. You\'re immune, they\'re influenced.', examples: ['Thinking ads don\'t affect you', 'Believing propaganda influences others', 'Assuming media effects others more'], category: 'Social' },
+                { icon: 'fas fa-user-tag', name: 'Trait Ascription Bias', short: 'Viewing self as variable, others as predictable.', long: 'Trait ascription bias is the tendency to view yourself as relatively variable in terms of personality, behavior, and mood while viewing others as much more predictable.', examples: ['Your moods vary, theirs define them', 'You\'re complex, others are simple', 'Self seen as flexible, others rigid'], category: 'Social' },
+                { icon: 'fas fa-balance-scale-right', name: 'Ultimate Attribution Error', short: 'Internal attribution to entire group instead of individuals.', long: 'The ultimate attribution error, similar to fundamental attribution error, is where a person makes an internal attribution to an entire group instead of the individuals within the group.', examples: ['Group-based dispositional attributions', 'Stereotyping group character', 'Collective trait assignment'], category: 'Social' },
+                { icon: 'fas fa-female', name: 'Women are Wonderful Effect', short: 'Associating more good attributes with women than men.', long: 'The women are wonderful effect is a tendency to associate more good attributes with women than with men. Positive stereotyping of women.', examples: ['Assuming women are kinder', 'Positive gender stereotypes', 'Favorable attributions to women'], category: 'Social' },
+                { icon: 'fas fa-trophy', name: 'Worse-Than-Average Effect', short: 'Believing you\'re worse than others at difficult tasks.', long: 'The worse-than-average effect is a tendency to believe ourselves to be worse than others at tasks which are difficult. Complement to better-than-average effect.', examples: ['Underrating self on hard tasks', 'Assuming others are better', 'Self-deprecation on challenges'], category: 'Social' },
+                { icon: 'fas fa-balance-scale', name: 'Zero-Sum Bias', short: 'Incorrectly perceiving situations as zero-sum.', long: 'Zero-sum bias is where a situation is incorrectly perceived to be like a zero-sum game, in which any gain by one person necessarily comes at the expense of another. Win-lose thinking.', examples: ['Thinking one\'s gain is another\'s loss', 'Competitive framing of cooperation', 'Missing win-win opportunities'], category: 'Social' }
+            ]
+        };
+
+        // Count total biases
+        const totalBiases = Object.values(biases).reduce((sum, category) => sum + category.length, 0);
+        document.getElementById('bias-count').textContent = `${totalBiases} cognitive biases`;
+
+        function createCard(bias, category) {
+            return `
+                <div class="card" onclick="openModal('${category}', '${bias.name.replace(/'/g, "\\'")}')">
+                    <i class="${bias.icon} card-icon"></i>
+                    <h3 class="card-title">${bias.name}</h3>
+                    <p class="card-description">${bias.short}</p>
+                </div>
+            `;
+        }
+
+        function renderBiases() {
+            document.getElementById('belief-biases').innerHTML =
+                biases.belief.map(b => createCard(b, 'belief')).join('');
+            document.getElementById('decision-biases').innerHTML =
+                biases.decision.map(b => createCard(b, 'decision')).join('');
+            document.getElementById('processing-biases').innerHTML =
+                biases.processing.map(b => createCard(b, 'processing')).join('');
+            document.getElementById('memory-biases').innerHTML =
+                biases.memory.map(b => createCard(b, 'memory')).join('');
+            document.getElementById('probability-biases').innerHTML =
+                biases.probability.map(b => createCard(b, 'probability')).join('');
+            document.getElementById('social-biases').innerHTML =
+                biases.social.map(b => createCard(b, 'social')).join('');
+        }
+
+        function openModal(category, name) {
+            const bias = biases[category].find(b => b.name === name);
+            if (!bias) return;
+
+            document.getElementById('modal-icon').className = `${bias.icon} modal-icon`;
+            document.getElementById('modal-title').textContent = bias.name;
+            document.getElementById('modal-category').textContent = bias.category;
+            document.getElementById('modal-description').textContent = bias.long;
+
+            const examplesHTML = `
+                <h3>Examples</h3>
+                <ul>
+                    ${bias.examples.map(ex => `<li>${ex}</li>`).join('')}
+                </ul>
+            `;
+            document.getElementById('modal-details').innerHTML = examplesHTML;
+
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('modal').addEventListener('click', (e) => {
+            if (e.target.id === 'modal') closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        renderBiases();
+    </script>
+</body>
+</html>
